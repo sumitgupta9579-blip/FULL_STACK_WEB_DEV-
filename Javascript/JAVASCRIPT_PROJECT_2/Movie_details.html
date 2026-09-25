@@ -3,14 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Movie details</title>
+    <meta name="description" content="Movie details, ratings, cast and crew on Movie Hub.">
+    <title>Movie details | Movie Hub</title>
+    <link rel="stylesheet" href="index.css">
 </head>
 <body>
-    <h1>Movie details</h1>
+    <header class="site-header">
+        <nav class="nav container" aria-label="Main navigation">
+            <a class="brand" href="index.html" aria-label="Movie Hub home"><span class="brand-mark">MH</span> Movie Hub</a>
+            <div class="nav-links"><a href="index.html">Home</a><a href="index.html#search">Search</a><a href="index.html#favorites">Favorites</a></div>
+        </nav>
+    </header>
+    <main class="details-main container">
+        <a class="back-link" href="index.html#results">&lt; Back to search</a>
+        <div id="movie-detail" aria-live="polite"></div>
+    </main>
+    <footer class="site-footer"><div class="container footer-content"><div><a class="brand" href="index.html"><span class="brand-mark">MH</span> Movie Hub</a><p>Discover movies. Explore stories.</p></div><p class="api-credit">Powered by OMDb API</p></div></footer>
 
-
-    <div id="movie-detail"></div>
-
-    <script src="movie-details.js"></script>
+    <script src="config.js"></script>
+    <script src="Movie_details.js"></script>
 </body>
 </html>

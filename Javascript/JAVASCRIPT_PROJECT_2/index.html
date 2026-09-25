@@ -4,20 +4,79 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Movie Hub</title>
+    <meta name="description" content="Discover movies, series, ratings, cast and more with Movie Hub.">
+    <title>Movie Hub | Discover your next movie</title>
     <link rel="stylesheet" href="index.css">
-    <!-- <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script> -->
 </head>
 
 <body>
-    <h1>Movie Hub</h1>
-    <div>
-        <form id="movieForm" action="">
-            <input id="movieInput" type="text" placeholder="Search movie title (e.g. Inception, The Matrix)...">
-            <button>Search</button>
-        </form>
-    </div>
-    <div id="movieHub"></div>
+    <header class="site-header">
+        <nav class="nav container" aria-label="Main navigation">
+            <a class="brand" href="index.html" aria-label="Movie Hub home"><span class="brand-mark">MH</span> Movie Hub</a>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+            <div class="nav-links" id="site-menu">
+                <a class="active" href="index.html">Home</a>
+                <a href="#search">Search</a>
+                <a href="#favorites">Favorites <span class="favorite-count" aria-label="favorite count">0</span></a>
+                <a href="#about">About</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="search">
+            <div class="hero-content container">
+                <p class="eyebrow">Your personal cinema guide</p>
+                <h1>Discover your next movie.</h1>
+                <p class="hero-copy">Search thousands of movies and explore the stories, people and ratings behind them.</p>
+                <form id="movieForm" class="search-form" action="#results" role="search">
+                    <label class="sr-only" for="movieInput">Search for movies</label>
+                    <input id="movieInput" type="search" autocomplete="off" placeholder="Search for movies, actors, titles...">
+                    <button class="primary-button" type="submit">Search</button>
+                </form>
+                <p class="search-hint">Try “Inception”, “The Matrix”, or your favorite actor.</p>
+            </div>
+        </section>
+
+        <section class="results-section container" id="results" aria-live="polite">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Explore the archive</p>
+                    <h2 id="results-title">Search results</h2>
+                </div>
+                <div class="filters" id="filters" hidden>
+                    <label for="type-filter">Type</label>
+                    <select id="type-filter">
+                        <option value="all">All</option>
+                        <option value="movie">Movies</option>
+                        <option value="series">Series</option>
+                        <option value="episode">Episodes</option>
+                    </select>
+                    <label for="sort-filter">Sort</label>
+                    <select id="sort-filter">
+                        <option value="relevance">Relevance</option>
+                        <option value="title-asc">Title A-Z</option>
+                        <option value="title-desc">Title Z-A</option>
+                        <option value="year-desc">Newest</option>
+                        <option value="year-asc">Oldest</option>
+                    </select>
+                </div>
+            </div>
+            <div id="movieHub" class="movie-grid"></div>
+            <div class="load-more-wrap"><button id="load-more" class="secondary-button" type="button" hidden>Load more</button></div>
+        </section>
+
+        <section class="favorites-section container" id="favorites">
+            <div class="section-heading"><div><p class="eyebrow">Keep them close</p><h2>Your favorites</h2></div></div>
+            <div id="favorites-grid" class="movie-grid"></div>
+        </section>
+    </main>
+
+    <footer class="site-footer" id="about">
+        <div class="container footer-content"><div><a class="brand" href="index.html"><span class="brand-mark">MH</span> Movie Hub</a><p>Discover movies. Explore stories.</p></div><div class="footer-links"><a href="index.html">Home</a><a href="#search">Search</a><a href="#favorites">Favorites</a><a href="#about">About</a></div><p class="api-credit">Powered by OMDb API</p></div>
+    </footer>
+
+    <script src="config.js"></script>
     <script src="index.js"></script>
 </body>
 
