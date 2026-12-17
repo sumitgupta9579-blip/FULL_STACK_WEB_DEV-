@@ -18,7 +18,7 @@ function UnControlledComponentUseRef() {
 
   return (
     <div>
-      <h1>Form in React (Uncontrolled Component - useRef)</h1>
+      <h3>Form in React (Uncontrolled Component - useRef)</h3>
       <form action="" onSubmit={signup}>
         <label  htmlFor="name2">
           Name :{" "}

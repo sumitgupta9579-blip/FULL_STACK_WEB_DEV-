@@ -11,7 +11,7 @@ function UnControlledComponent() {
 
   return (
     <div>
-      <h1>Form in React (Uncontrolled Component)</h1>
+      <h2>Form in React (Uncontrolled Component)</h2>
       <form action="" onSubmit={signup}>
         <label htmlFor="name">Name : </label>
         <input type="text" name="name" id="name"/>
